@@ -30,12 +30,12 @@ export type Experience = {
 };
 
 export const portfolio = {
-  version: "v4.5",
+  version: "v4.6",
   name: "Francis Daniel Dreu", shortName: "FRANCIS DREU", location: "THE PHILIPPINES", availability: "REMOTE OPPORTUNITIES",
   email: "dreufrancisdaniel@gmail.com", phone: "09086993264", resume: "/DREU-FRANCIS-DANIEL-RESUME.pdf", githubUsername: "FrDnDr",
   github: "https://github.com/FrDnDr", linkedin: "https://www.linkedin.com/in/fddreu", behance: "https://www.behance.net/francisdanieldreu",
   headline: ["FULL-STACK", "DEVELOPER.", "WEB & MOBILE."],
-  intro: "I’m Francis, a full-stack developer building web and mobile products with React, Next.js, and React Native.",
+  intro: "I’m Francis. On NoBogey, I helped build the mobile booking flow for golfers and the web scheduling tools for course staff.",
   bio: "I learn by building and contributing.",
   aboutDetail: "I enjoy taking messy problems, understanding how they work, and turning them into useful systems or products. My work ranges from web applications and dashboards to automation and data workflows — with iteration built into the process.",
   stats: [{ value: "[01]", label: "YEARS EXPERIENCE" }, { value: "[26]", label: "TECHNOLOGIES" }],
@@ -48,18 +48,18 @@ export const portfolio = {
   projects: [
     {
       index: "01", title: "NoBogey: Multi-Platform Golf Caddie Booking System", slug: "nobogey-caddie-booking", year: "2026", type: "MULTI-PLATFORM PRODUCT", categories: ["MOBILE", "WEB", "UI"],
-      tagline: "A connected booking and operations experience for golfers, caddies, and course teams.",
-      description: "A multi-platform golf caddie booking system with a public landing page, golfer and caddie mobile experiences, and an admin dashboard for course operations.",
+      tagline: "I helped build the golfer booking flow and the scheduling tools course staff use to manage tee times.",
+      description: "NoBogey helps golfers book a round and request a caddie. I contributed to the React Native booking flow and the web dashboard for course staff.",
       role: ["Frontend / Mobile Developer", "UI Implementation"], technologies: ["React Native", "Expo", "Expo Router", "TypeScript", "React", "Vite"],
       platforms: [{ name: "Golfer mobile app", type: "mobile" }, { name: "Caddie mobile app", type: "mobile" }, { name: "Admin dashboard", type: "web" }, { name: "Public landing page", type: "web" }], links: { github: null, live: "https://nobogeyofficial.com/", figma: null, behance: null, mobile: null, admin: null },
       cover: nobogeyCover, gallery: ["/projects/nobogey-landing-page.jpg", "/projects/nobogey-golfer-app.jpg", "/projects/nobogey-caddie-app.jpg", "/projects/nobogey-admin-dashboard.jpg"],
       caseStudy: {
-        overview: "A connected product system for golfers, caddies, and course teams: a public landing page, role-specific mobile experiences, and an admin operations dashboard.",
+        overview: "I worked on the frontend for two parts of the booking process: how golfers submit a request and how course staff manage tee times.",
         problem: "Booking a golf round with a caddie involves golfers, caddies, and course staff, so each group needs a clear view of the same workflow without losing role-specific context.",
         goals: ["Clarify the golfer booking sequence", "Support caddie and course-team workflows", "Keep assignment expectations transparent", "Maintain a consistent design system across platforms"],
-        approach: "Mapped the service across four surfaces: a public landing page, a golfer flow from course to tee time to preferred caddie, a caddie dashboard, and an admin scheduler for course operations.",
-        solution: "Built responsive mobile and web interfaces with shared visual language, guided onboarding around real controls, and a booking summary that describes a named caddie as a preference rather than a guarantee.",
-        outcome: "Delivered a working frontend flow for review and testing. Current catalog and assignment data are fixture/mock-backed pending backend integration."
+        approach: "On mobile, I worked on the steps for choosing a course, selecting a tee time, and requesting a preferred caddie. On the admin dashboard, I worked on the tee-time scheduling controls.",
+        solution: "The booking summary treats the selected caddie as a preference and makes clear that assignment is still pending.",
+        outcome: "An early frontend used sample data for review. The app later integrated Supabase for course and caddie listings, availability, and booking requests."
       }, highlights: ["Public product landing page", "Golfer booking flow", "Caddie dashboard", "Admin scheduling dashboard", "Role-aware responsive UI"]
     },
     {
@@ -75,17 +75,23 @@ export const portfolio = {
         goals: ["Reduce repetitive manual data entry", "Extract financial data directly from Shopify", "Create consistent profitability metrics", "Make transformed data available to the Central Command Centre dashboard"],
         approach: "Mapped the manual reporting flow, then built a pipeline that retrieved data through the Shopify API, prepared it for analysis in Python, and loaded the results into DuckDB for dashboard consumption.",
         solution: "Created a repeatable extract, transform, and load workflow for Shopify financial data. The resulting dataset supported revenue, profit, and margin reporting in the Mvolo Central Command Centre dashboard.",
-        outcome: "Reduced manual data entry by 70% and gave the team a dashboard-ready data source for Shopify profitability reporting. This case study represents the internship implementation."
-      }, highlights: ["Shopify API extraction", "Python data transformation", "DuckDB analytical storage", "Revenue, profit, and margin reporting", "70% reduction in manual entry"]
+        outcome: "The internship pipeline reduced manual data entry by about 70% and gave the team a reusable data source for reporting Shopify revenue, profit, and margins."
+      }, highlights: ["Shopify API extraction", "Python data transformation", "DuckDB analytical storage", "Revenue, profit, and margin reporting", "About 70% less manual data entry"]
     }
   ] satisfies Project[],
   skillGroups: { "WEB & MOBILE": ["React Native", "Next.js", "TypeScript", "React", "Expo", "Supabase", "JavaScript", "Tailwind CSS", "Node.js", "Flutter", "Dart", "Firebase"], DATA: ["Python", "SQL", "Power BI", "Excel", "Pandas", "Tableau"], DESIGN: ["Figma", "Canva", "Prototyping", "Design Systems", "Wireframing"], "AI TOOLS": ["Codex", "Claude Code", "Cursor", "Google Antigravity"], TOOLS: ["Git", "GitHub", "VS Code", "Google Sheets"] },
   experience: [
     {
+      period: "JULY 2026 — PRESENT",
+      role: "Frontend Developer & Developer Lead",
+      organization: "NoBogey",
+      description: "Contribute to NoBogey’s React Native mobile app and web application CRM dashboard. Built parts of the golfer booking flow for selecting a course, choosing a tee time, and requesting a preferred caddie. Develop user experience for the staff to manage and control tee times",
+    },
+    {
       period: "JANUARY 2026 — JULY 2026",
       role: "Data Analyst Intern / Dashboard Developer",
       organization: "Mvolo · Remote",
-      description: "Analyzed financial data and identified a recurring manual-work bottleneck. Initiated an API-based ETL pipeline during the internship, reducing manual data entry by 70%, and integrated its outputs into the Mvolo Central Command Centre dashboard. Built a Shopify profitability dashboard using Python, the Shopify API, DuckDB, and JavaScript to report revenue, profit, and margins. From May to July 2026, also served as Technical Lead Intern for LayerInsights, a project under Mvolo, overseeing development from the ground up. Integrated Shopify and Klaviyo OAuth data connectors and implemented a live Stripe payment workflow for platform billing.",
+      description: "Built a Shopify data pipeline that reduced manual entry by about 70% and fed revenue, profit, and margin reporting in the Mvolo Central Command Centre. I also contributed to LayerInsights by building commerce and marketing account connections and subscription upgrade features.",
     },
     {
       period: "MAY 2025 — JULY 2025",
