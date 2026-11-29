@@ -19,7 +19,6 @@ function LiveProjectLink({ project }: { project: Project }) { if (!project.links
 
 function ProjectArt({ project, large = false }: { project: Project; large?: boolean }) {
   const category = project.platforms[0]?.type ?? "web";
-  const hasHighlightedTitle = project.slug === "nobogey-caddie-booking" || project.slug === "mvolo-shopify-etl";
   const cover = project.slug === "mvolo-shopify-etl" ? mvoloEtlCover : project.cover;
   const hasCover = Boolean(cover);
   return <div
@@ -35,7 +34,6 @@ function ProjectArt({ project, large = false }: { project: Project; large?: bool
     <span className="project-art__category">{project.categories.join(" / ")} / {project.year}</span>
     {!hasCover && <span className="project-art__placeholder-label">ETL PIPELINE<br />COVER IN PROGRESS</span>}
     <div className="project-art__shape" />
-    <strong style={hasHighlightedTitle ? { background: "#0b0c09", border: "1px solid #c7f430", borderRadius: 10, boxShadow: "0 8px 22px rgba(0, 0, 0, .45)", color: "#c7f430", fontStyle: "italic", lineHeight: ".92", maxWidth: "calc(100% - 32px)", padding: "9px 13px", ...(project.slug === "mvolo-shopify-etl" ? { left: "50%", bottom: "20px", transform: "translateX(-50%)", width: "max-content", textAlign: "center" as const } : {}) } : undefined}>{project.title}</strong>
   </div>;
 }
 
@@ -120,7 +118,7 @@ function Work({ open }: { open: (project: Project) => void }) {
           <div className="mono"><span>{project.type}</span><span>{project.year}</span></div>
           <h3 id={`project-title-${project.slug}`}>{project.title}</h3><p>{project.tagline}</p>
           <div className="project-tags">{project.technologies.map(technology => <span key={technology}>{technology}</span>)}</div>
-          <div className="work-project__actions"><a id={`case-study-link-${project.slug}`} className="text-link" href={`/work/${project.slug}`} onClick={visit}>VIEW CASE STUDY <ArrowDownRight /></a><LiveProjectLink project={project} /></div>
+          <div className="work-project__actions"><a id={`case-study-link-${project.slug}`} className="text-link case-study-link" href={`/work/${project.slug}`} onClick={visit}>VIEW CASE STUDY <ArrowDownRight /></a><LiveProjectLink project={project} /></div>
         </div>
       </article>;
     })}</div>
