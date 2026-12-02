@@ -30,7 +30,7 @@ export type Experience = {
 };
 
 export const portfolio = {
-  version: "v4.7",
+  version: "v5.0",
   name: "Francis Daniel Dreu", shortName: "FRANCIS DREU", location: "THE PHILIPPINES", availability: "REMOTE OPPORTUNITIES",
   email: "dreufrancisdaniel@gmail.com", phone: "09086993264", resume: "/DREU-FRANCIS-DANIEL-RESUME.pdf", githubUsername: "FrDnDr",
   github: "https://github.com/FrDnDr", linkedin: "https://www.linkedin.com/in/fddreu", behance: "https://www.behance.net/francisdanieldreu",
@@ -77,6 +77,22 @@ export const portfolio = {
         solution: "Created a repeatable extract, transform, and load workflow for Shopify financial data. The resulting dataset supported revenue, profit, and margin reporting in the Mvolo Central Command Centre dashboard.",
         outcome: "The internship pipeline reduced manual data entry by about 70% and gave the team a reusable data source for reporting Shopify revenue, profit, and margins."
       }, highlights: ["Shopify API extraction", "Python data transformation", "DuckDB analytical storage", "Revenue, profit, and margin reporting", "About 70% less manual data entry"]
+    },
+    {
+      index: "03", title: "CareerLens — Résumé-to-Job Matching", slug: "careerlens-job-matching", year: "2026", type: "FULL-STACK WEB APP / DATA ENGINEERING", categories: ["WEB", "DATA"],
+      tagline: "A job search dashboard that ranks live listings against your résumé and shows where your skills match.",
+      description: "CareerLens collects job postings from career boards and job search sources, ranks them against an uploaded or pasted résumé, and shows strengths and skill gaps for each match.",
+      role: ["Full-Stack Developer", "Data Engineering"], technologies: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL"],
+      platforms: [{ name: "Job search dashboard", type: "web" }, { name: "Job ingestion pipeline", type: "data" }], links: { github: "https://github.com/FrDnDr/job-scrape", live: "https://job-scrape-sandy.vercel.app/", figma: null, behance: null, mobile: null, admin: null },
+      cover: "/projects/careerlens-resume.png", gallery: [],
+      caseStudy: {
+        overview: "I built CareerLens to help job seekers compare live openings with the skills, experience, and education in their résumé.",
+        problem: "Job seekers often scan listings across several sites and compare the requirements of each role with their résumé by hand.",
+        goals: ["Collect listings from multiple sources", "Rank jobs using résumé details", "Show why a listing matches and which skills are missing"],
+        approach: "I used Python and FastAPI to collect postings, extract résumé details, and score matches across skills, experience, and education. An ETL pipeline normalizes listings and stores them in a PostgreSQL warehouse.",
+        solution: "The Next.js dashboard lets users upload or paste a résumé, filter recent listings, and review ranked matches. Each match shows strengths, skill gaps, and a link to the original posting when available.",
+        outcome: "Users can review ranked results, strengths, and skill gaps for each listing. I’m fixing the optional AI summary, which is affected by the daily request limit on my OpenRouter free tier."
+      }, highlights: ["Live job discovery", "Résumé-based ranking", "Per-listing skill gaps", "PostgreSQL job warehouse"]
     }
   ] satisfies Project[],
   skillGroups: { "WEB & MOBILE": ["React Native", "Next.js", "TypeScript", "React", "Expo", "Supabase", "JavaScript", "Tailwind CSS", "Node.js", "Flutter", "Dart", "Firebase"], DATA: ["Python", "SQL", "Power BI", "Excel", "Pandas", "Tableau"], DESIGN: ["Figma", "Canva", "Prototyping", "Design Systems", "Wireframing"], "AI TOOLS": ["Codex", "Claude Code", "Cursor", "Google Antigravity"], TOOLS: ["Git", "GitHub", "VS Code", "Google Sheets"] },

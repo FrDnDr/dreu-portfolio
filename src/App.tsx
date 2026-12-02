@@ -96,7 +96,7 @@ function Header({ dark, toggleTheme }: { dark: boolean; toggleTheme: () => void 
   </>;
 }
 
-function Hero({ dark }: { dark: boolean }) { const reduce = useReducedMotion(); const [pixelMode, setPixelMode] = useState(true); const [pixelating, setPixelating] = useState(false); const portrait = pixelMode ? portraitPixel : portraitPhoto; const portraitFilter = dark ? "grayscale(1) contrast(1.2) brightness(.9)" : "grayscale(0)"; const togglePortrait = () => { if (!pixelMode && !reduce) setPixelating(true); setPixelMode(value => !value); }; return <section id="top" className="hero"><div className="hero__meta mono"><span>01 / BUILDER</span><span><i className="availability-dot" />OPEN TO OPPORTUNITIES</span></div><div className="hero__title"><h1 className="hero__headline">{portfolio.headline.map((line, i) => <motion.span key={line} initial={reduce ? false : { y: 28, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .7, delay: i * .08 }}>{line}{i < portfolio.headline.length - 1 && " "}</motion.span>)}</h1><button type="button" className={`hero__portrait ${pixelMode ? "hero__portrait--pixel" : ""}`} onClick={togglePortrait} aria-pressed={pixelMode} aria-label={pixelMode ? "Show Francis Dreu photo portrait" : "Show Francis Dreu pixel portrait"}><AnimatePresence initial={false} mode="wait"><motion.img key={portrait} src={portrait} alt="" width={450} height={600} fetchPriority="high" initial={reduce ? false : { opacity: 0, scale: 1.1, filter: portraitFilter }} animate={{ opacity: 1, scale: 1, filter: portraitFilter }} exit={reduce ? undefined : { opacity: 0, scale: .92, filter: portraitFilter }} transition={{ duration: reduce ? 0 : .36, ease: "easeOut" }} /></AnimatePresence>{pixelating && <i className="hero__pixel-transition" aria-hidden="true" onAnimationEnd={() => setPixelating(false)} />}</button></div><div className="hero__bottom"><div><p>{portfolio.intro}</p><div className="hero__actions"><button className="text-link" onClick={() => scrollTo("#work")}>VIEW MY WORK <ArrowDownRight /></button><a className="text-link" href={portfolio.resume} target="_blank" rel="noreferrer">DOWNLOAD RÉSUMÉ <ArrowDownRight /></a></div></div></div><span className="hero__active mono">BUILD → MEASURE → REFINE → REPEAT</span></section>; }
+function Hero({ dark, ready }: { dark: boolean; ready: boolean }) { const reduce = useReducedMotion(); const [pixelMode, setPixelMode] = useState(true); const [pixelating, setPixelating] = useState(false); const portrait = pixelMode ? portraitPixel : portraitPhoto; const portraitFilter = dark ? "grayscale(1) contrast(1.2) brightness(.9)" : "grayscale(0)"; const togglePortrait = () => { if (!pixelMode && !reduce) setPixelating(true); setPixelMode(value => !value); }; return <section id="top" className="hero"><div className="hero__meta mono"><span>01 / BUILDER</span><span><i className="availability-dot" />OPEN TO OPPORTUNITIES</span></div><div className="hero__title"><h1 className="hero__headline">{portfolio.headline.map((line, i) => <motion.span key={line} initial={reduce ? false : { y: 28, opacity: 0 }} animate={ready ? { y: 0, opacity: 1 } : undefined} transition={{ duration: .7, delay: i * .08 }}>{line}{i < portfolio.headline.length - 1 && " "}</motion.span>)}</h1><button type="button" className={`hero__portrait ${pixelMode ? "hero__portrait--pixel" : ""}`} onClick={togglePortrait} aria-pressed={pixelMode} aria-label={pixelMode ? "Show Francis Dreu photo portrait" : "Show Francis Dreu pixel portrait"}><AnimatePresence initial={false} mode="wait"><motion.img key={portrait} src={portrait} alt="" width={450} height={600} fetchPriority="high" initial={reduce ? false : { opacity: 0, scale: 1.1, filter: portraitFilter }} animate={{ opacity: 1, scale: 1, filter: portraitFilter }} exit={reduce ? undefined : { opacity: 0, scale: .92, filter: portraitFilter }} transition={{ duration: reduce ? 0 : .36, ease: "easeOut" }} /></AnimatePresence>{pixelating && <i className="hero__pixel-transition" aria-hidden="true" onAnimationEnd={() => setPixelating(false)} />}</button></div><div className="hero__bottom"><div><p>{portfolio.intro}</p><div className="hero__actions"><button className="text-link" onClick={() => scrollTo("#work")}>VIEW MY WORK <ArrowDownRight /></button><a className="text-link" href={portfolio.resume} target="_blank" rel="noreferrer">DOWNLOAD RÉSUMÉ <ArrowDownRight /></a></div></div></div><span className="hero__active mono">BUILD → MEASURE → REFINE → REPEAT</span></section>; }
 
 function About() { return <section id="about" className="about section-shell"><div className="section-label mono">06 / ABOUT <span>WHY I BUILD</span></div><div className="about__grid"><h2>I BUILD FOR<br />WEB AND<br /><em>MOBILE.</em></h2><div><p className="body-large">{portfolio.bio}</p><p className="body-copy">{portfolio.aboutDetail}</p><div className="fact-grid">{portfolio.stats.map(stat => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div></div></div></section>; }
 
@@ -200,6 +200,7 @@ type NavigationTarget = { scrollY?: number; focusId?: string; section?: string }
 
 export default function App() {
   const [activeProject, setActiveProject] = useState<Project | null>(projectFromPath);
+  const [showIntro, setShowIntro] = useState(() => window.location.pathname === "/" && !window.location.hash && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [dark, setDark] = useState(() => localStorage.getItem("portfolio-theme") === "dark" || (!localStorage.getItem("portfolio-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches));
   const navigation = useRef<NavigationTarget | null>(null);
 
@@ -253,10 +254,22 @@ export default function App() {
     setActiveProject(null);
   };
 
-  return <><PortfolioCursor dark={dark} />{activeProject
+  return <><PortfolioCursor dark={dark} />
+    <AnimatePresence>
+      {showIntro && <motion.div className="site-intro" exit={{ y: "-100%" }} transition={{ duration: .35, ease: "easeInOut" }}>
+        <div className="site-intro__content">
+          <p className="site-intro__name" aria-hidden="true">{portfolio.shortName}</p>
+          <div className="site-intro__track" aria-hidden="true">
+            <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: .95, ease: "easeInOut" }} onAnimationComplete={() => setShowIntro(false)} />
+          </div>
+          <button type="button" className="site-intro__skip mono" onClick={() => setShowIntro(false)}>SKIP INTRO</button>
+        </div>
+      </motion.div>}
+    </AnimatePresence>
+    {activeProject
     ? <CaseStudy key={activeProject.slug} project={activeProject} close={close} />
-    : <motion.main key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-      <Header dark={dark} toggleTheme={() => setDark(value => !value)} /><Hero dark={dark} />
+    : <motion.main key="home" inert={showIntro} initial={{ opacity: 0 }} animate={{ opacity: showIntro ? 0 : 1 }}>
+      <Header dark={dark} toggleTheme={() => setDark(value => !value)} /><Hero dark={dark} ready={!showIntro} />
       <Reveal><Work open={open} /></Reveal><Reveal><Experience /></Reveal><Reveal><Skills /></Reveal><Reveal><About /></Reveal><Reveal><GithubSection username={portfolio.githubUsername} /></Reveal><Reveal><Contact /></Reveal>
       <footer className="site-footer"><strong>Built, measured, refined, and shipped by Francis Dreu.</strong><span><a href={portfolio.github} target="_blank" rel="noreferrer">GITHUB ↗</a><a href={portfolio.linkedin} target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href={portfolio.behance} target="_blank" rel="noopener noreferrer">BEHANCE ↗</a><a href={`mailto:${portfolio.email}`}>EMAIL ↗</a></span><button onClick={() => scrollTo("#top")}>BACK TO TOP ↑</button><span>{portfolio.version} · © {new Date().getFullYear()}</span></footer>
     </motion.main>}</>;

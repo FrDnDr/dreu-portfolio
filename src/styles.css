@@ -172,6 +172,8 @@ body{letter-spacing:.012em}
 .project-art--mvolo>img,.work-project__visual:hover .project-art--mvolo>img{object-fit:contain;background:#10100f;filter:none;transform:none}
 
 .project-art--mvolo .project-art__grid,.project-art--mvolo .project-art__shape{display:none}
+.project-art--web>img,.work-project__visual:hover .project-art--web>img{filter:none}
+.project-art--web .project-art__grid,.project-art--web .project-art__shape{display:none}
 
 /* v4: readable navigation, stable project browsing, and keyboard access. */
 :root{--muted:#626159;--focus:#405218}
@@ -301,3 +303,48 @@ section[id]{scroll-margin-top:86px}
 .contribution-grid__days .contribution-day{width:19px;height:19px}
 .contribution-week{grid-template-rows:repeat(7,19px)}
 .contribution-grid__weekday{line-height:19px}
+
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 6vw, 6rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.site-intro__content { width: min(100%, 52rem); }
+
+.site-intro__name {
+  margin: 0 0 .2em;
+  font-size: clamp(2rem, 10vw, 8rem);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.085em;
+}
+
+.site-intro__track {
+  height: .25rem;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.site-intro__track > div {
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+}
+
+.site-intro__skip {
+  display: block;
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0 .25rem 0 .75rem;
+  border: 0;
+  background: transparent;
+}
+
+.site-intro__skip:hover { text-decoration: underline; }
+.site-intro__skip:focus-visible { outline: 2px solid var(--ink); }

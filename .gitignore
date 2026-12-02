@@ -6,7 +6,8 @@ dist/
 public/images
 documents/
 AGENTS.md
-public/projects
+public/projects/*
+!public/projects/careerlens-resume.png
 taste/
 templates/
 tokens/
