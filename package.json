@@ -26,5 +26,10 @@
     "@types/react-dom": "^19.1.7",
     "typescript": "^5.9.2",
     "wrangler": "^4.151.1"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.0"
+    }
   }
 }
